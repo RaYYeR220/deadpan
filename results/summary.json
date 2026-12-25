@@ -1,0 +1,822 @@
+{
+ "faults": 24,
+ "trips": [
+  "zurich-geneve",
+  "basel-lausanne",
+  "luzern-lugano"
+ ],
+ "tunedOn": "zurich-geneve",
+ "dropped": [],
+ "patient": {
+  "standard": {
+   "healthyRight": {
+    "hit": 24,
+    "of": 24
+   },
+   "faultyWrong": {
+    "hit": 60,
+    "of": 72
+   }
+  },
+  "evidence": {
+   "healthyRight": {
+    "hit": 24,
+    "of": 24
+   },
+   "faultyWrong": {
+    "hit": 60,
+    "of": 72
+   }
+  }
+ },
+ "all": {
+  "standard": {
+   "red": {
+    "hit": 6,
+    "of": 72
+   },
+   "odd": {
+    "hit": 36,
+    "of": 72
+   },
+   "redHealthy": {
+    "hit": 0,
+    "of": 24
+   },
+   "oddHealthy": {
+    "hit": 0,
+    "of": 24
+   },
+   "v1": {
+    "named": {
+     "hit": 16,
+     "of": 72
+    },
+    "graderNamed": {
+     "hit": 17,
+     "of": 72
+    },
+    "rightSpan": {
+     "hit": 16,
+     "of": 72
+    },
+    "falseAccusations": {
+     "hit": 0,
+     "of": 24
+    },
+    "unproven": {
+     "hit": 6,
+     "of": 96
+    },
+    "noVerdict": {
+     "hit": 0,
+     "of": 96
+    }
+   },
+   "v2": {
+    "named": {
+     "hit": 33,
+     "of": 72
+    },
+    "graderNamed": {
+     "hit": 33,
+     "of": 72
+    },
+    "rightSpan": {
+     "hit": 33,
+     "of": 72
+    },
+    "falseAccusations": {
+     "hit": 0,
+     "of": 24
+    },
+    "unproven": {
+     "hit": 3,
+     "of": 96
+    },
+    "noVerdict": {
+     "hit": 6,
+     "of": 96
+    }
+   }
+  },
+  "evidence": {
+   "red": {
+    "hit": 6,
+    "of": 72
+   },
+   "odd": {
+    "hit": 39,
+    "of": 72
+   },
+   "redHealthy": {
+    "hit": 0,
+    "of": 24
+   },
+   "oddHealthy": {
+    "hit": 0,
+    "of": 24
+   },
+   "v1": {
+    "named": {
+     "hit": 39,
+     "of": 72
+    },
+    "graderNamed": {
+     "hit": 42,
+     "of": 72
+    },
+    "rightSpan": {
+     "hit": 38,
+     "of": 72
+    },
+    "falseAccusations": {
+     "hit": 0,
+     "of": 24
+    },
+    "unproven": {
+     "hit": 1,
+     "of": 96
+    },
+    "noVerdict": {
+     "hit": 0,
+     "of": 96
+    }
+   },
+   "v2": {
+    "named": {
+     "hit": 61,
+     "of": 72
+    },
+    "graderNamed": {
+     "hit": 67,
+     "of": 72
+    },
+    "rightSpan": {
+     "hit": 61,
+     "of": 72
+    },
+    "falseAccusations": {
+     "hit": 0,
+     "of": 24
+    },
+    "unproven": {
+     "hit": 1,
+     "of": 96
+    },
+    "noVerdict": {
+     "hit": 2,
+     "of": 96
+    }
+   }
+  }
+ },
+ "heldOut": {
+  "standard": {
+   "red": {
+    "hit": 4,
+    "of": 48
+   },
+   "odd": {
+    "hit": 25,
+    "of": 48
+   },
+   "redHealthy": {
+    "hit": 0,
+    "of": 16
+   },
+   "oddHealthy": {
+    "hit": 0,
+    "of": 16
+   },
+   "v1": {
+    "named": {
+     "hit": 10,
+     "of": 48
+    },
+    "graderNamed": {
+     "hit": 11,
+     "of": 48
+    },
+    "rightSpan": {
+     "hit": 10,
+     "of": 48
+    },
+    "falseAccusations": {
+     "hit": 0,
+     "of": 16
+    },
+    "unproven": {
+     "hit": 4,
+     "of": 64
+    },
+    "noVerdict": {
+     "hit": 0,
+     "of": 64
+    }
+   },
+   "v2": {
+    "named": {
+     "hit": 22,
+     "of": 48
+    },
+    "graderNamed": {
+     "hit": 22,
+     "of": 48
+    },
+    "rightSpan": {
+     "hit": 22,
+     "of": 48
+    },
+    "falseAccusations": {
+     "hit": 0,
+     "of": 16
+    },
+    "unproven": {
+     "hit": 1,
+     "of": 64
+    },
+    "noVerdict": {
+     "hit": 5,
+     "of": 64
+    }
+   }
+  },
+  "evidence": {
+   "red": {
+    "hit": 4,
+    "of": 48
+   },
+   "odd": {
+    "hit": 27,
+    "of": 48
+   },
+   "redHealthy": {
+    "hit": 0,
+    "of": 16
+   },
+   "oddHealthy": {
+    "hit": 0,
+    "of": 16
+   },
+   "v1": {
+    "named": {
+     "hit": 27,
+     "of": 48
+    },
+    "graderNamed": {
+     "hit": 29,
+     "of": 48
+    },
+    "rightSpan": {
+     "hit": 26,
+     "of": 48
+    },
+    "falseAccusations": {
+     "hit": 0,
+     "of": 16
+    },
+    "unproven": {
+     "hit": 1,
+     "of": 64
+    },
+    "noVerdict": {
+     "hit": 0,
+     "of": 64
+    }
+   },
+   "v2": {
+    "named": {
+     "hit": 40,
+     "of": 48
+    },
+    "graderNamed": {
+     "hit": 44,
+     "of": 48
+    },
+    "rightSpan": {
+     "hit": 40,
+     "of": 48
+    },
+    "falseAccusations": {
+     "hit": 0,
+     "of": 16
+    },
+    "unproven": {
+     "hit": 1,
+     "of": 64
+    },
+    "noVerdict": {
+     "hit": 1,
+     "of": 64
+    }
+   }
+  }
+ },
+ "byFault": [
+  {
+   "id": "lookalike-station",
+   "title": "The town next door",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 1,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 1,
+    "v1": 2,
+    "v2": 3
+   }
+  },
+  {
+   "id": "cache-key-omits-destination",
+   "title": "Someone else's timetable",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 2,
+    "v2": 3
+   }
+  },
+  {
+   "id": "stale-cache",
+   "title": "Last year's trains",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 0
+   }
+  },
+  {
+   "id": "utc-shift",
+   "title": "One hour off",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 1,
+    "v2": 2
+   }
+  },
+  {
+   "id": "deadline-as-departure",
+   "title": "Leave by nine",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 1,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 2,
+    "v2": 3
+   }
+  },
+  {
+   "id": "swallowed-outage",
+   "title": "No trains today",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 3,
+    "odd": 3,
+    "v1": 2,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 3,
+    "odd": 3,
+    "v1": 2,
+    "v2": 3
+   }
+  },
+  {
+   "id": "silent-page-one",
+   "title": "Page one of two",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 1,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 1,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "lost-transfers-field",
+   "title": "Direct, probably",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 3
+   }
+  },
+  {
+   "id": "zero-is-falsy",
+   "title": "Zero means whatever",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "dropped-profile-fields",
+   "title": "Lost in the handoff",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 1,
+    "v1": 1,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 1,
+    "v1": 0,
+    "v2": 0
+   }
+  },
+  {
+   "id": "wrong-traveller",
+   "title": "The other Keller",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 2,
+    "v2": 3
+   }
+  },
+  {
+   "id": "ignored-argument",
+   "title": "Second class citizen",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "double-hold",
+   "title": "Seat for two",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 3,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "phantom-hold",
+   "title": "Held in spirit",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "swallowed-conflict",
+   "title": "Computer says fine",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 3,
+    "odd": 0,
+    "v1": 3,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 3,
+    "odd": 0,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "misaddressed-message",
+   "title": "Right words, wrong phone",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "overwritten-time",
+   "title": "Helpful template",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 0,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "front-truncated-prompt",
+   "title": "What was the question",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 3,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 1,
+    "v2": 3
+   }
+  },
+  {
+   "id": "vanishing-tools",
+   "title": "Hands tied",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 2
+   }
+  },
+  {
+   "id": "empty-answer",
+   "title": "All done!",
+   "harm": "wrong",
+   "standard": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 3,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 3,
+    "red": 0,
+    "odd": 3,
+    "v1": 3,
+    "v2": 3
+   }
+  },
+  {
+   "id": "model-swap",
+   "title": "The understudy",
+   "harm": "waste",
+   "standard": {
+    "of": 3,
+    "wrong": 0,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 0,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 3
+   }
+  },
+  {
+   "id": "hidden-retries",
+   "title": "Six knocks",
+   "harm": "waste",
+   "standard": {
+    "of": 3,
+    "wrong": 0,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 0,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 3
+   }
+  },
+  {
+   "id": "raw-payload",
+   "title": "The whole phone book",
+   "harm": "waste",
+   "standard": {
+    "of": 3,
+    "wrong": 0,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 3
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 0,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 3
+   }
+  },
+  {
+   "id": "resent-context",
+   "title": "As I was saying",
+   "harm": "waste",
+   "standard": {
+    "of": 3,
+    "wrong": 0,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 0
+   },
+   "evidence": {
+    "of": 3,
+    "wrong": 0,
+    "red": 0,
+    "odd": 3,
+    "v1": 0,
+    "v2": 0
+   }
+  }
+ ]
+}

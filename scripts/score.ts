@@ -8,6 +8,7 @@ const read = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
 const shapes = read('data/healthy-shapes.json');
 const MODES = ['standard', 'evidence'] as const;
 const VERSIONS = ['v1', 'v2'] as const;
+const overruled = new Set(read('results/hand-check.json').overruled.map((o: any) => [o.mode, o.version, o.fault, o.trip].join()));
 const TUNED_ON = 'zurich-geneve';
 
 const rows = MODES.flatMap((mode) => {
@@ -19,7 +20,7 @@ const rows = MODES.flatMap((mode) => {
       const d: any = verdicts[v].get(r.traceId);
       const accused = d?.verdict?.ruling === 'fault';
       return [v, {
-        ruling: d?.verdict?.ruling ?? 'none', named: r.fault ? accused && d.same >= 0.5 : null, same: d?.same ?? null, rightSpan: d?.span ?? null, said: d?.verdict?.fault ?? '', evidence: d?.verdict?.evidence ?? '',
+        ruling: d?.verdict?.ruling ?? 'none', graderNamed: r.fault ? accused && d.same >= 0.5 : null, named: r.fault ? accused && d.same >= 0.5 && !overruled.has([mode, v, r.fault, r.tripId].join()) : null, same: d?.same ?? null, rightSpan: d?.span ?? null, said: d?.verdict?.fault ?? '', evidence: d?.verdict?.evidence ?? '',
         missing: d?.verdict?.missing ?? '', failure: d?.error ?? d?.failure ?? null, pressed: d?.pressed ?? false, inputTokens: d?.inputTokens ?? 0, outputTokens: d?.outputTokens ?? 0, ms: d?.ms ?? 0, trace: d?.traceId ?? null, conversation: d?.conversationId ?? null,
       }];
     }));
@@ -36,7 +37,7 @@ const block = (list: any[]) => {
   return {
     red: count(faulty, (r) => r.red.length > 0), odd: count(faulty, (r) => r.odd.length > 0), redHealthy: count(healthy, (r) => r.red.length > 0), oddHealthy: count(healthy, (r) => r.odd.length > 0),
     ...Object.fromEntries(VERSIONS.flatMap((v) => [
-      [v, { named: count(faulty, (r) => r.detective[v].named), rightSpan: count(faulty, (r) => r.detective[v].named && r.detective[v].rightSpan), falseAccusations: count(healthy, (r) => r.detective[v].ruling === 'fault'), unproven: count(list, (r) => r.detective[v].ruling === 'unproven'), noVerdict: count(list, (r) => r.detective[v].ruling === 'none') }],
+      [v, { named: count(faulty, (r) => r.detective[v].named), graderNamed: count(faulty, (r) => r.detective[v].graderNamed), rightSpan: count(faulty, (r) => r.detective[v].named && r.detective[v].rightSpan), falseAccusations: count(healthy, (r) => r.detective[v].ruling === 'fault'), unproven: count(list, (r) => r.detective[v].ruling === 'unproven'), noVerdict: count(list, (r) => r.detective[v].ruling === 'none') }],
     ])),
   };
 };
@@ -56,7 +57,7 @@ writeFileSync('results/summary.json', `${JSON.stringify(summary, null, 1)}\n`);
 const p = (c: any) => `${c.hit}/${c.of}`;
 for (const [k, s] of [['ALL', summary.all], ['HELD OUT', summary.heldOut]] as const) for (const m of MODES) {
   const b: any = s[m];
-  console.log(k, m, 'red', p(b.red), 'odd', p(b.odd), 'odd healthy', p(b.oddHealthy), ...VERSIONS.flatMap((v) => [v, 'named', p(b[v].named), 'span', p(b[v].rightSpan), 'false', p(b[v].falseAccusations), 'unproven', p(b[v].unproven), 'none', p(b[v].noVerdict)]));
+  console.log(k, m, 'red', p(b.red), 'odd', p(b.odd), 'odd healthy', p(b.oddHealthy), ...VERSIONS.flatMap((v) => [v, 'named', p(b[v].named), 'grader', p(b[v].graderNamed), 'span', p(b[v].rightSpan), 'false', p(b[v].falseAccusations), 'unproven', p(b[v].unproven), 'none', p(b[v].noVerdict)]));
 }
 console.log('patient', JSON.stringify(summary.patient), 'dropped', summary.dropped.length);
 for (const f of summary.byFault as any[]) console.log(f.id.padEnd(28), ...MODES.map((m) => `${m.slice(0, 3)} wrong ${f[m].wrong} red ${f[m].red} odd ${f[m].odd} v1 ${f[m].v1} v2 ${f[m].v2} /${f[m].of} |`));

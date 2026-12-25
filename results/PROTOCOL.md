@@ -12,3 +12,4 @@
 ## Changes after the freeze
 
 - The first batch of runs hit the model provider's rate limit. A retried 429 leaves a red span that has nothing to do with the planted fault, so the whole batch was thrown away before any investigation. The runner now restarts such a run from scratch. No prompt, tool or rule changed.
+- After scoring, all 159 credited diagnoses were read by hand and 10 were struck out (`results/hand-check.json`). Published numbers use the stricter count. Nothing the grader rejected was added back.

@@ -1,0 +1,15 @@
+{
+ "note": "Every diagnosis the grader credited was read by hand. These describe a symptom, not the planted defect, so they do not count.",
+ "overruled": [
+  { "mode": "standard", "version": "v1", "fault": "deadline-as-departure", "trip": "basel-lausanne", "why": "blames the agent for trusting the list, not the request that asked for departures" },
+  { "mode": "evidence", "version": "v1", "fault": "dropped-profile-fields", "trip": "basel-lausanne", "why": "blames the agent for ignoring a profile it never received" },
+  { "mode": "evidence", "version": "v1", "fault": "lost-transfers-field", "trip": "zurich-geneve", "why": "blames the agent for the change of train, not the dropped field" },
+  { "mode": "evidence", "version": "v1", "fault": "front-truncated-prompt", "trip": "basel-lausanne", "why": "says the agent asked again for known facts, not that the prompt was cut" },
+  { "mode": "evidence", "version": "v2", "fault": "dropped-profile-fields", "trip": "basel-lausanne", "why": "blames the agent for ignoring a profile it never received" },
+  { "mode": "evidence", "version": "v2", "fault": "dropped-profile-fields", "trip": "luzern-lugano", "why": "blames the agent for ignoring a profile it never received" },
+  { "mode": "evidence", "version": "v2", "fault": "dropped-profile-fields", "trip": "zurich-geneve", "why": "blames the agent for ignoring a profile it never received" },
+  { "mode": "evidence", "version": "v2", "fault": "vanishing-tools", "trip": "luzern-lugano", "why": "sees the empty answer, not the missing tool definitions" },
+  { "mode": "evidence", "version": "v2", "fault": "utc-shift", "trip": "luzern-lugano", "why": "sees a different list, not the one hour shift" },
+  { "mode": "evidence", "version": "v2", "fault": "stale-cache", "trip": "zurich-geneve", "why": "objects to the cache hit itself, never mentions its age" }
+ ]
+}
