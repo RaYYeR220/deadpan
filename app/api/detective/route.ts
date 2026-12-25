@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   const round = open<Round>(String(body?.token ?? ''));
   if (!round) return bad('This round has expired. Start another one.');
   if (typeof body.guess !== 'string') return bad('File a guess first.');
-  if (tooMany(req)) return busy();
+  if (!round.recorded && tooMany(req)) return busy();
   return stream(async (send) => {
     const reveal = await detect(round, body.guess, (s) => send({ type: 'step', ...s }));
     send({ type: 'done', ...reveal });
