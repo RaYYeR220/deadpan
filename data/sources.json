@@ -296,7 +296,7 @@
    "title": "The van arrived at 13:31. The agent picked 13:30.",
    "url": "https://dev.to/daaimengermengzhu/the-van-arrived-at-1331-the-agent-picked-1330-3kcl",
    "reported": "On its second turn the model overwrote the start time and status returned by the tool, turning a LATE receipt into an on-time MEETS report.",
-   "quote": "The model rewrote two of those fields."
+   "quote": "Then the model rewrote two of those fields."
   }
  ],
  "front-truncated-prompt": [
