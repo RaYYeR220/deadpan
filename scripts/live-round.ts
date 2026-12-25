@@ -16,3 +16,4 @@ const trace = await res.json();
 console.log(lap(), 'trace', res.status, trace.spans?.length ?? trace.message, 'red', trace.red?.length, 'odd', trace.odd);
 const { end: reveal, steps: read } = await last(await post('/api/detective', { token: round.token, guess: fault ?? 'healthy' }));
 console.log(lap(), 'detective', read, 'steps | right', reveal.detectiveRight, reveal.same, '|', reveal.verdict?.ruling, reveal.verdict?.fault, '| answer', reveal.answer?.id, '| guess', reveal.guessRight, reveal.message ?? '');
+export {};
