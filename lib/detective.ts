@@ -71,7 +71,7 @@ const condense = (s: SpanRow): Record<string, string | number | boolean> => {
   return { ...rest, 'prompt, shortened': show.join('\n') };
 };
 /** A missing attribute is invisible in a list of attributes, so name it when the same kind of span has it elsewhere. */
-const absent = (s: SpanRow, spans: SpanRow[]) =>
+export const absent = (s: SpanRow, spans: SpanRow[]) =>
   [...new Set(spans.filter((x) => x.op === s.op && x.name === s.name).flatMap((x) => Object.keys(x.attributes)))].filter((k) => !(k in s.attributes));
 const full = (s: SpanRow, condensed = false, spans: SpanRow[] = []) => ({
   id: s.id, name: s.name, status: s.status, ...(condensed && absent(s, spans).length ? { 'recorded on similar spans but not here': absent(s, spans).join(', ') } : {}), ...Object.fromEntries(Object.entries(condensed ? condense(s) : s.attributes).map(([k, v]) => [k, typeof v === 'string' && v.length > 3000 ? `${v.slice(0, 3000)} [cut, ${v.length} characters]` : v])),

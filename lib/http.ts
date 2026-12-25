@@ -21,7 +21,7 @@ export function stream(work: (send: (event: object) => void) => Promise<void>): 
 
 const seen = new Map<string, number[]>();
 /** A light brake per visitor and instance. The hard daily cap sits on the model provider's key. */
-export function tooMany(req: Request, max = 12, windowMs = 10 * 60 * 1000): boolean {
+export function tooMany(req: Request, max = 24, windowMs = 10 * 60 * 1000): boolean {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local';
   const now = Date.now();
   const recent = (seen.get(ip) ?? []).filter((t) => now - t < windowMs);

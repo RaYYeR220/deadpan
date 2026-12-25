@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FAULTS } from '../lib/faults.ts';
-import { detect, HEALTHY, replayRound, traceOf } from '../lib/round.ts';
+import { detect, HEALTHY, replayRound, reveal, traceOf } from '../lib/round.ts';
 
 test('every recorded round plays to the end without a network', async () => {
   for (const mode of ['standard', 'evidence'] as const) {
@@ -10,11 +10,15 @@ test('every recorded round plays to the end without a network', async () => {
       assert.ok(!JSON.stringify({ ...shown, options: [] }).includes(id === HEALTHY ? '"fault"' : id), `${id} leaks before the guess`);
       const { spans } = await traceOf(round);
       assert.ok(spans.length > 5 && !JSON.stringify(spans).includes(`"${id}"`));
-      const reveal = await detect(round, id, () => {});
-      assert.equal(reveal.answer.id, id);
-      assert.ok(reveal.guessRight);
-      if (id === HEALTHY) assert.ok(reveal.detectiveRight);
-      else assert.ok(reveal.answer.sources.length > 0);
+      const steps: { tool: string; detail: string }[] = [];
+      const finding = await detect(round, (s) => steps.push(s));
+      assert.equal(steps.at(-1)!.tool, 'report');
+      assert.equal(steps.at(-1)!.detail, '', 'the verdict must not travel with the steps');
+      const end = reveal(round, id, finding);
+      assert.equal(end.answer.id, id);
+      assert.ok(end.guessRight);
+      if (id === HEALTHY) assert.ok(end.detectiveRight);
+      else assert.ok(end.answer.sources.length > 0);
     }
   }
 });

@@ -29,6 +29,7 @@
     "esModuleInterop": true
   },
   "include": [
+    "components",
     "next-env.d.ts",
     "app",
     "lib",

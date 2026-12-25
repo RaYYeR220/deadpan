@@ -15,7 +15,8 @@ export async function POST(req: Request) {
   return stream(async (send) => {
     // Arguments and results stay out of the live feed: the trace is where the visitor should look.
     const onStep = (s: { kind: string; name: string; ms: number }) => send({ type: 'step', kind: s.kind, name: s.name, ms: s.ms });
-    const { round, shown } = replay ? replayRound(want, mode, onStep) : await startRound(want, mode, onStep);
+    const onStart = (s: { trip: string; request: string }) => send({ type: 'start', ...s });
+    const { round, shown } = replay ? replayRound(want, mode, onStep, onStart) : await startRound(want, mode, onStep, onStart);
     send({ type: 'done', recorded: replay, ...shown, token: seal(round) });
   });
 }
