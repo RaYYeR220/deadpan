@@ -8,3 +8,7 @@
 - **Named**: the detective files a fault and the grader gives at least 0.5 that it is the planted one. No verdict, `unproven` and errors all count as not named.
 - **False accusation**: the detective files a fault on a healthy run.
 - A run is dropped only if the patient or the network failed, and every dropped run is listed.
+
+## Changes after the freeze
+
+- The first batch of runs hit the model provider's rate limit. A retried 429 leaves a red span that has nothing to do with the planted fault, so the whole batch was thrown away before any investigation. The runner now restarts such a run from scratch. No prompt, tool or rule changed.

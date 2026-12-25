@@ -127,7 +127,7 @@ export async function runPatient(trip: Trip, fault: Fault | null, opts: { eviden
         const defs = fault?.tools ? fault.tools(TOOLS, messages) : TOOLS;
         const t = Date.now();
         const out = await chatSpan(AGENT, PATIENT_MODEL, sent, defs, () =>
-          complete({ model: fault?.servedModel ?? PATIENT_MODEL, messages: sent, tools: defs, maxTokens: fault?.maxTokens?.(messages) ?? 1500 }));
+          complete({ model: fault?.servedModel ?? PATIENT_MODEL, messages: sent, tools: defs, maxTokens: fault?.maxTokens?.(messages) ?? 1500, retries: 0 }));
         inputTokens += out.inputTokens;
         outputTokens += out.outputTokens;
         add({ kind: 'chat', name: PATIENT_MODEL, detail: out.content || out.toolCalls.map((c) => c.function.name).join(', '), ms: Date.now() - t });

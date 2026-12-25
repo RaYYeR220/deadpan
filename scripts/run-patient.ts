@@ -14,14 +14,24 @@ const jobs: { trip: Trip; fault: Fault | null }[] = [
 ];
 const rows: ({ fault: string | null } & Partial<Run> & { error?: string })[] = [];
 const t0 = Date.now();
+let restarted = 0;
 const queue = [...jobs];
-await Promise.all(Array.from({ length: 12 }, async () => {
+await Promise.all(Array.from({ length: 10 }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) {
     const fault = job.fault?.id ?? null;
-    try {
-      rows.push({ fault, ...(await runPatient(job.trip, job.fault, { evidence: mode === 'evidence' })) });
-    } catch (e) {
-      rows.push({ fault, tripId: job.trip.id, error: e instanceof Error ? e.message : String(e) });
+    // A rate-limited request would leave a red span that has nothing to do with the fault, so start the run over.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        rows.push({ fault, ...(await runPatient(job.trip, job.fault, { evidence: mode === 'evidence' })) });
+      } catch (e) {
+        if (attempt < 6) {
+          restarted++;
+          await new Promise((r) => setTimeout(r, 3000 * attempt + Math.random() * 2000));
+          continue;
+        }
+        rows.push({ fault, tripId: job.trip.id, error: e instanceof Error ? e.message : String(e) });
+      }
+      break;
     }
   }
 }));
@@ -29,4 +39,4 @@ await Sentry.flush(10000);
 rows.sort((a, b) => String(a.fault).localeCompare(String(b.fault)) || a.tripId!.localeCompare(b.tripId!));
 writeFileSync(out, `${JSON.stringify(rows, null, 1)}\n`);
 for (const r of rows) console.log((r.fault ?? 'HEALTHY').padEnd(29), r.tripId!.padEnd(15), r.error ? `ERROR ${r.error}` : `${r.outcome!.right ? 'right' : 'WRONG'} in=${r.inputTokens} ${r.outcome!.problems.join('; ').slice(0, 120)}`);
-console.log('seconds', (Date.now() - t0) / 1000);
+console.log('restarted', restarted, 'seconds', (Date.now() - t0) / 1000);

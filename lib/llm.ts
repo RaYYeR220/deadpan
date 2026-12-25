@@ -8,7 +8,7 @@ export type Completion = {
 
 const ENDPOINT = process.env.LLM_BASE_URL ?? 'https://api.venice.ai/api/v1';
 
-export async function complete(opts: { model: string; messages: ChatMessage[]; tools?: ToolDef[]; maxTokens: number; effort?: 'low' | 'medium'; timeoutMs?: number; force?: string }): Promise<Completion> {
+export async function complete(opts: { model: string; messages: ChatMessage[]; tools?: ToolDef[]; maxTokens: number; effort?: 'low' | 'medium'; timeoutMs?: number; force?: string; retries?: number }): Promise<Completion> {
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(`${ENDPOINT}/chat/completions`, {
       method: 'POST',
@@ -21,8 +21,8 @@ export async function complete(opts: { model: string; messages: ChatMessage[]; t
         venice_parameters: { include_venice_system_prompt: false },
       }),
     });
-    if (res.status === 429 && attempt < 3) {
-      await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+    if (res.status === 429 && attempt < (opts.retries ?? 6)) {
+      await new Promise((r) => setTimeout(r, 2000 * (attempt + 1) + Math.random() * 1500));
       continue;
     }
     if (!res.ok) throw new Error(`model endpoint answered ${res.status}: ${(await res.text()).slice(0, 160)}`);
