@@ -1,0 +1,428 @@
+{
+ "lookalike-station": [
+  {
+   "handle": "aureliolo",
+   "title": "AI agents sent me to the wrong Swiss town 41 times out of 72. Sentry showed how.",
+   "url": "https://dev.to/aureliolo/ai-agents-sent-me-to-the-wrong-swiss-town-41-times-out-of-72-sentry-showed-how-17d2",
+   "reported": "The timetable API resolves 'Lucerne' to Lucens and returns HTTP 200 with a real timetable for the wrong town.",
+   "quote": "Ask for Lucerne now and it picks Lucens."
+  }
+ ],
+ "cache-key-omits-destination": [
+  {
+   "handle": "heues",
+   "title": "Same 89 tokens, different stock counts. How Sentry exposed a warehouse mix-up",
+   "url": "https://dev.to/heues/same-89-tokens-different-stock-counts-how-sentry-exposed-a-warehouse-mix-up-43i7",
+   "reported": "The partial cache key omitted warehouse, so an East stock lookup was reused for West.",
+   "quote": "I deliberately left the warehouse out of the partial cache. Question three reused East’s 12 units for West."
+  },
+  {
+   "handle": "max60504cell",
+   "title": "Wrong Branch: a cache hit sent a reader across town",
+   "url": "https://dev.to/max60504cell/wrong-branch-a-cache-hit-sent-a-reader-across-town-9o4",
+   "reported": "The cache key used only the book title, so a West request hit East's cached record.",
+   "quote": "The dictionary used a book title as its entire key."
+  },
+  {
+   "handle": "dswenterprises",
+   "title": "My deadline agent was fast, cached, and wrong",
+   "url": "https://dev.to/dswenterprises/my-deadline-agent-was-fast-cached-and-wrong-jdh",
+   "reported": "Cache key used only the source timestamp, so a Los Angeles request reused Kolkata's cached conversion.",
+   "quote": "Los Angeles asked for the same source timestamp, hit that cache entry, and got Kolkata's time back."
+  }
+ ],
+ "stale-cache": [
+  {
+   "handle": "awinton64",
+   "title": "A stale cache gave my agent the wrong library hours",
+   "url": "https://dev.to/awinton64/a-stale-cache-gave-my-agent-the-wrong-library-hours-1mao",
+   "reported": "The cache tool marked an older weekly snapshot as authoritative for the requested date, so the agent trusted stale hours.",
+   "quote": "The baseline deliberately marks the old snapshot as sufficient for that date."
+  },
+  {
+   "handle": "seodongok",
+   "title": "My agents stored 5 wrong approvals. Checking what they read stopped all 5.",
+   "url": "https://dev.to/seodongok/five-wrong-transfer-approvals-were-stored-checking-what-each-agent-read-stopped-all-five-2pho",
+   "reported": "The Policy Agent read compliance notice v103 from node-c's stale cache instead of the current v104, so the transfer was approved.",
+   "quote": "The Policy Agent's node still had v103 cached."
+  },
+  {
+   "handle": "byungwoong_yoo_532706d9dc",
+   "title": "The deadline moved three days. The agent answered in zero tokens.",
+   "url": "https://dev.to/byungwoong_yoo_532706d9dc/the-deadline-moved-three-days-the-agent-answered-in-zero-tokens-4j2p",
+   "reported": "A stale URL-key cache hit skipped the model call and previewed the old March 16 deadline instead of March 19.",
+   "quote": "The next tool previewed March 16. There was no model span in between."
+  }
+ ],
+ "utc-shift": [
+  {
+   "handle": "deadline_lab_kg",
+   "title": "Same 215 tokens, twice as many correct decisions",
+   "url": "https://dev.to/deadline_lab_kg/same-215-tokens-twice-as-many-correct-decisions-59nd",
+   "reported": "The deadline guard compared timestamp strings instead of UTC instants, misjudging listings with timezone offsets.",
+   "quote": "Comparing the timestamp strings rejected it half an hour early."
+  },
+  {
+   "handle": "optimistotaku",
+   "title": "My AI picked a valid train and lost me 55 minutes",
+   "url": "https://dev.to/optimistotaku/my-ai-picked-a-valid-train-and-lost-me-55-minutes-j3b",
+   "reported": "Search subtracts datetimes sharing a ZoneInfo, ignoring the DST offset change and dropping a valid train.",
+   "quote": "Search calculated **−20**."
+  },
+  {
+   "handle": "agitdut",
+   "title": "I Traced My Deadline Triage Agent with Sentry and Found a 16-Hour Timezone Bug",
+   "url": "https://dev.to/agitdut/i-traced-my-deadline-triage-agent-with-sentry-and-found-a-16-hour-timezone-bug-2f93",
+   "reported": "The timezone conversion flipped the PST offset sign, placing the deadline 16 hours early on the wrong calendar day.",
+   "quote": "PST had been converted with a sign-flipped offset (UTC+8 instead of UTC−8), putting the deadline 16 hours early — on the wrong calendar day."
+  }
+ ],
+ "deadline-as-departure": [
+  {
+   "handle": "gary_aspiazu_c51f1279cbb6",
+   "title": "Two green traces, two wrong answers: debugging a return-policy agent",
+   "url": "https://dev.to/gary_aspiazu_c51f1279cbb6/two-green-traces-two-wrong-answers-debugging-a-return-policy-agent-2on6",
+   "reported": "The agent passed the request date to the policy lookup instead of the purchase date, selecting the wrong return window.",
+   "quote": "The initial trace showed `lookup_return_policy` using December 10, the date of the request."
+  }
+ ],
+ "swallowed-outage": [
+  {
+   "handle": "zidanpratama_kin",
+   "title": "My agent said \"0 vulnerabilities\". Sentry's trace showed 42 — debugging a tool-calling agent with Sentry Agent Tracing",
+   "url": "https://dev.to/zidanpratama_kin/my-agent-said-0-vulnerabilities-sentrys-trace-showed-42-debugging-a-tool-calling-agent-with-mac",
+   "reported": "A retry decorator swallowed the OSV HTTP 400 and returned an empty vuln list, so the tool reported success.",
+   "quote": "swallowed the error and returned an empty default"
+  },
+  {
+   "handle": "alazwegen",
+   "title": "When an agent says “nothing found,” ask what it actually checked",
+   "url": "https://dev.to/alazwegen/when-an-agent-says-nothing-found-ask-what-it-actually-checked-1081",
+   "reported": "The permissive baseline reports EMPTY when a source fails, so a rate limit, invalid payload, or missing page looks like a successful no-match search.",
+   "quote": "The permissive baseline turns a missing page, invalid payload, or HTTP 429 into the same “empty” signal as a successful search."
+  },
+  {
+   "handle": "simsuelabs",
+   "title": "I traced my on-call agent with Sentry Agent Tracing and found a failure that returned HTTP 200",
+   "url": "https://dev.to/simsuelabs/i-traced-my-on-call-agent-with-sentry-agent-tracing-and-found-a-failure-that-returned-http-200-1p53",
+   "reported": "A failed fetch_json (PermissionError) was passed to the model as a plain tool message, so the run returned HTTP 200 and a confident answer that silently omitted the status-feed check.",
+   "quote": "the error text went back to the model as a `tool` message"
+  }
+ ],
+ "silent-page-one": [
+  {
+   "handle": "pierson",
+   "title": "HTTP 200 lied to my settlement agent: debugging silent pagination drops and 35k-token loops with Sentry",
+   "url": "https://dev.to/pierson/http-200-lied-to-my-settlement-agent-debugging-silent-pagination-drops-and-35k-token-loops-with-4j1o",
+   "reported": "The settlements tool ignored the has_more cursor flag and passed only the first 50 of 184 rows to the model.",
+   "quote": "My `v1` tool checked `resp.raise_for_status()`, grabbed `data[\"items\"]`, and threw away `has_more`."
+  },
+  {
+   "handle": "khozhijon",
+   "title": "My agent scored 18/18. Sentry showed it misspelling a link it had just been handed.",
+   "url": "https://dev.to/khozhijon/my-agent-scored-1818-sentry-showed-it-misspelling-a-link-it-had-just-been-handed-1793",
+   "reported": "The fetch tool truncates postings at 6,000 characters, so the deciding eligibility sentence never reaches the model and it loops re-fetching the same page before answering wrong.",
+   "quote": "The model fetched the same page five times, got the same 6,012 characters five times"
+  }
+ ],
+ "lost-transfers-field": [
+  {
+   "handle": "cyber6058",
+   "title": "My agent missed the ferry. Sentry showed me where K5 vanished.",
+   "url": "https://dev.to/cyber6058/my-agent-missed-the-ferry-sentry-showed-me-where-k5-vanished-32b0",
+   "reported": "The comparator tool received only counts and completeness flags, not tour IDs, so a perfect match and a one-for-one swap were indistinguishable.",
+   "quote": "I had thrown away the IDs. A perfect match and a one-for-one swap produced **identical arguments**."
+  },
+  {
+   "handle": "pickle-scout",
+   "title": "My Forecasting Agent Took a 52% Position From a Bird-Flu Market. Sentry Traces Showed Me Where the Evidence Broke.",
+   "url": "https://dev.to/pickle-scout/my-forecasting-agent-took-a-52-position-from-a-bird-flu-market-sentry-traces-showed-me-where-the-1655",
+   "reported": "The market tool returned only a bare probability, dropping the confidence score, matched market titles and gate reason, so the model anchored on a mismatched market.",
+   "quote": "The confidence, the matched market titles, and the reason the engine would have discarded the number all stayed inside the process."
+  }
+ ],
+ "zero-is-falsy": [
+  {
+   "handle": "cedarbyte742",
+   "title": "My agent read the same $0 balance three times. Sentry showed me why.",
+   "url": "https://dev.to/cedarbyte742/my-agent-read-the-same-0-balance-three-times-sentry-showed-me-why-2abm",
+   "reported": "Falsy-coalescing bug turns a valid $0 balance into null, so the model is told funds are unknown.",
+   "quote": "The original code used `balance || null`. JavaScript turns a perfectly valid zero into the fallback."
+  },
+  {
+   "handle": "wpdmlqzoghbx",
+   "title": "My AI QA Agent Passed a Broken Checkout. Sentry Showed Me the Missing Millisecond.",
+   "url": "https://dev.to/wpdmlqzoghbx/my-ai-qa-agent-passed-a-broken-checkout-sentry-showed-me-the-missing-millisecond-41dh",
+   "reported": "The adapter's truthiness filter silently dropped the zero-offset case, so the boundary test never executed.",
+   "quote": "Zero is false in Python. I had filtered out the one test capable of detecting the inclusive comparison."
+  }
+ ],
+ "dropped-profile-fields": [
+  {
+   "handle": "aarishmansur",
+   "title": "From Passport Office Friction to a Silent AI Bug: Tracing Lost Evidence with Sentry",
+   "url": "https://dev.to/aarishmansur/from-passport-office-friction-to-a-silent-ai-bug-tracing-lost-evidence-with-sentry-3gh2",
+   "reported": "The handoff between claim extraction and verification drops source, section, quote, and requirement-key fields, leaving the verifier unable to prove claims.",
+   "quote": "If those fields disappear, the final sentence may still look reasonable, but the verifier no longer has the information needed to prove it."
+  },
+  {
+   "handle": "kusmadi82",
+   "title": "My agent said \"no dangling DNS\". The trace showed the verdict never reached the model.",
+   "url": "https://dev.to/kusmadi82/my-agent-said-no-dangling-dns-the-trace-showed-the-verdict-never-reached-the-model-34ob",
+   "reported": "The deterministic verdict was computed but omitted from the payload sent to the model, so the model never saw it.",
+   "quote": "The deterministic verdict was computed and never included in the payload."
+  }
+ ],
+ "wrong-traveller": [
+  {
+   "handle": "c0demafia",
+   "title": "7 ms, 0 tokens. Sentry showed me I’d sent the right orders to the wrong customer.",
+   "url": "https://dev.to/c0demafia/7-ms-0-tokens-sentry-showed-me-id-sent-the-right-orders-to-the-wrong-customer-33lk",
+   "reported": "A shared global semantic cache returned another customer's cached order answer.",
+   "quote": "with a deliberately shared pool of answers"
+  },
+  {
+   "handle": "schultzenator",
+   "title": "Eight labels printed. My agent sent them to the wrong parcels — and Sentry showed me why",
+   "url": "https://dev.to/schultzenator/eight-labels-printed-my-agent-sent-them-to-the-wrong-parcels-and-sentry-showed-me-why-53nh",
+   "reported": "Joins tool replies to parcels by position, so out-of-order replies attach labels to wrong parcels.",
+   "quote": "a join by **position** silently pairs label B00-1 with parcel B00-6"
+  }
+ ],
+ "ignored-argument": [
+  {
+   "handle": "phamcanh",
+   "title": "The Trace Showed a Silent Timeout: Debugging TraceTriage with Sentry Agent Tracing",
+   "url": "https://dev.to/phamcanh/the-trace-showed-a-silent-timeout-debugging-tracetriage-with-sentry-agent-tracing-1mk6",
+   "reported": "search_logs ignores the requested 60-minute window, queries the full window, catches the backend timeout, and returns an empty success.",
+   "quote": "In `buggy` mode, `search_logs` ignored the caller's requested window, queried the full 60 minutes, caught the backend timeout, and returned:"
+  },
+  {
+   "handle": "kestreldevtools",
+   "title": "My MCP Security Agent Burned 87,297 Tokens and Missed 3/3 Bugs — Sentry Agent Tracing Exposed All 4 Culprits",
+   "url": "https://dev.to/kestreldevtools/my-mcp-security-agent-burned-87297-tokens-and-missed-33-bugs-sentry-agent-tracing-exposed-all-4-h76",
+   "reported": "The MCP tool accepted a wrong argument name and returned success with an empty findings list instead of a schema error.",
+   "quote": "the tool returned `{ ok: true, findings: [] }` instead of a schema error"
+  }
+ ],
+ "double-hold": [
+  {
+   "handle": "adityareddy_dev",
+   "title": "One increment",
+   "url": "https://dev.to/adityareddy_dev/one-increment-2i7n",
+   "reported": "The retry used a fresh idempotency key, so the same logical increment was applied twice.",
+   "quote": "When I used a different key for the retry (operation-2), it resulted in two effects."
+  },
+  {
+   "handle": "allenxiao",
+   "title": "The tool succeeded, the receipt didn't: tracing an agent that almost paid twice",
+   "url": "https://dev.to/allenxiao/the-tool-succeeded-the-receipt-didnt-tracing-an-agent-that-almost-paid-twice-j43",
+   "reported": "After a lost receipt, the naive policy retries the write with a fresh idempotency key, creating a duplicate ledger entry.",
+   "quote": "the second `write_entry` span uses a fresh idempotency key"
+  },
+  {
+   "handle": "shawnt11",
+   "title": "My agent declined an order the warehouse had already filled",
+   "url": "https://dev.to/shawnt11/my-agent-declined-an-order-the-warehouse-had-already-filled-574e",
+   "reported": "The agent retries a timed-out reservation with a new idempotency key, so the warehouse treats it as a separate order.",
+   "quote": "Giving that retry a fresh identity was the bug."
+  },
+  {
+   "handle": "viveksharma91",
+   "title": "Our Clinic AI Booked the Same Slot Twice — Sentry Traces Showed Why",
+   "url": "https://dev.to/viveksharma91/our-clinic-ai-booked-the-same-slot-twice-sentry-traces-showed-why-48me",
+   "reported": "Booking retry creates a second appointment for the same slot.",
+   "quote": "the first booking succeeded, the response was slow, and the retry booked again because nothing told the tool \"this is the same booking intent.\""
+  }
+ ],
+ "phantom-hold": [
+  {
+   "handle": "facundo_oyola",
+   "title": "I traced 200 agent runs with Sentry. The traces showed the agent lying 50 times.",
+   "url": "https://dev.to/facundo_oyola/i-traced-200-agent-runs-with-sentry-the-traces-showed-the-agent-lying-50-times-14lg",
+   "reported": "billing.create_invoice returns ok without persisting anything, so the agent claims done on work that never happened.",
+   "quote": "The agent claimed success on work that never happened — 50 out of 50 times."
+  },
+  {
+   "handle": "shenjun93",
+   "title": "When OK Lies: Tracing False Completion in a Local AI Agent",
+   "url": "https://dev.to/shenjun93/when-ok-lies-tracing-false-completion-in-a-local-ai-agent-5fij",
+   "reported": "The reserve tool returned OK while the ledger showed no reservation, and the baseline model still reported DONE.",
+   "quote": "reserve returned OK, the model returned DONE, but the independently inspected ledger was empty"
+  },
+  {
+   "handle": "hscorpion",
+   "title": "\"My Server Logs Say 200 OK\": Catching 4 Silent AI Agent Failures (and 5 Real Production Bugs) with Sentry Tracing",
+   "url": "https://dev.to/hscorpion/my-server-logs-say-200-ok-catching-4-silent-ai-agent-failures-and-3-real-production-bugs-with-4pd5",
+   "reported": "The agent tells the customer a $129 refund succeeded even though the ledger shows it was never debited.",
+   "quote": "the agent telling Alice her `$129` refund succeeded while the Ground-Truth Ledger stays `NOT REFUNDED`"
+  }
+ ],
+ "swallowed-conflict": [
+  {
+   "handle": "cameleon_x_c2ad2a9027e1f0",
+   "title": "The 0.5B model called get_rubric six times and never answered: tracing a joke-grading agent with Sentry",
+   "url": "https://dev.to/cameleon_x_c2ad2a9027e1f0/the-05b-model-called-getrubric-six-times-and-never-answered-tracing-a-joke-grading-agent-with-517k",
+   "reported": "Tool wrapper swallowed exceptions and returned 'done', so the model treated a failed duplicate check as successful.",
+   "quote": "v1 appended `TOOL RESULT: done` to the conversation no matter what happened."
+  },
+  {
+   "handle": "mustafa09121992",
+   "title": "Catching an 81% Token-Burning Tool Loop with Sentry Agent Tracing + agent-rewind",
+   "url": "https://dev.to/mustafa09121992/catching-an-81-token-burning-tool-loop-with-sentry-agent-tracing-agent-rewind-18j3",
+   "reported": "The lookup tool returned a soft error dict for a malformed invoice_id instead of raising, so the caller kept retrying.",
+   "quote": "Instead of normalizing or failing fast, it returned a soft error dict"
+  }
+ ],
+ "misaddressed-message": [
+  {
+   "handle": "c0demafia",
+   "title": "7 ms, 0 tokens. Sentry showed me I’d sent the right orders to the wrong customer.",
+   "url": "https://dev.to/c0demafia/7-ms-0-tokens-sentry-showed-me-id-sent-the-right-orders-to-the-wrong-customer-33lk",
+   "reported": "A shared global semantic cache returned another customer's cached order answer.",
+   "quote": "with a deliberately shared pool of answers"
+  },
+  {
+   "handle": "schultzenator",
+   "title": "Eight labels printed. My agent sent them to the wrong parcels — and Sentry showed me why",
+   "url": "https://dev.to/schultzenator/eight-labels-printed-my-agent-sent-them-to-the-wrong-parcels-and-sentry-showed-me-why-53nh",
+   "reported": "Joins tool replies to parcels by position, so out-of-order replies attach labels to wrong parcels.",
+   "quote": "a join by **position** silently pairs label B00-1 with parcel B00-6"
+  }
+ ],
+ "overwritten-time": [
+  {
+   "handle": "daaimengermengzhu",
+   "title": "The van arrived at 13:31. The agent picked 13:30.",
+   "url": "https://dev.to/daaimengermengzhu/the-van-arrived-at-1331-the-agent-picked-1330-3kcl",
+   "reported": "On its second turn the model overwrote the start time and status returned by the tool, turning a LATE receipt into an on-time MEETS report.",
+   "quote": "The model rewrote two of those fields."
+  }
+ ],
+ "front-truncated-prompt": [
+  {
+   "handle": "thevediwho",
+   "title": "I asked my AI agent for headings. It replied \"Thank you for sharing.\"",
+   "url": "https://dev.to/thevediwho/i-asked-my-ai-agent-for-headings-it-replied-thank-you-for-sharing-3j4l",
+   "reported": "Ollama silently truncated over-long prompts by dropping the front, so the model never saw the task instructions.",
+   "quote": "26 of 69 prompts were cut, and nothing failed."
+  },
+  {
+   "handle": "magdy_mahmoudmagdy_8a276",
+   "title": "My local agent answered questions nobody asked. Sentry traces showed me why.",
+   "url": "https://dev.to/magdy_mahmoudmagdy_8a276/my-local-agent-answered-questions-nobody-asked-sentry-traces-showed-me-why-bmg",
+   "reported": "Ollama silently truncated the prompt to its default 4,096-token window, dropping the system prompt and the question so the model answered something nobody asked.",
+   "quote": "silently dropped the system prompt and the question"
+  },
+  {
+   "handle": "quodline",
+   "title": "Tracing an LLM agent through Colossal Cave with Sentry",
+   "url": "https://dev.to/quodline/my-agent-found-the-magic-word-said-it-and-teleported-itself-out-of-the-cave-2la4",
+   "reported": "Agent sends unbounded conversation history; Ollama silently truncates the prompt at 4,096 tokens, dropping the system prompt and tool rules.",
+   "quote": "Same root cause: a history with no limit."
+  }
+ ],
+ "vanishing-tools": [
+  {
+   "handle": "uptimearchitect",
+   "title": "A chat template silently dropped my agent's tools. Sentry's token counts caught it.",
+   "url": "https://dev.to/uptimearchitect/a-chat-template-silently-dropped-my-agents-tools-sentrys-token-counts-caught-it-37n4",
+   "reported": "Ollama's chat template stopped printing tool definitions after the first tool result, so the model no longer saw any tools.",
+   "quote": "After the first tool result the user message is third from the end, so the model no longer sees any tools."
+  }
+ ],
+ "empty-answer": [
+  {
+   "handle": "jeffreyturov",
+   "title": "I Traced a Two-Turn AI Agent with Sentry — the Empty Response Was the Useful Signal",
+   "url": "https://dev.to/jeffreyturov/i-traced-a-two-turn-ai-agent-with-sentry-the-empty-response-was-the-useful-signal-lfj",
+   "reported": "The model exhausted its output budget on reasoning and returned an empty second answer.",
+   "quote": "One run completed its HTTP requests but returned an empty second answer."
+  },
+  {
+   "handle": "heyiqin",
+   "title": "Tracing a support agent with Sentry: 40 failed tool calls per question, 9 silent empty replies, and 78% hidden reasoning",
+   "url": "https://dev.to/heyiqin/tracing-a-support-agent-with-sentry-40-failed-tool-calls-per-question-9-silent-empty-replies-and-12j6",
+   "reported": "Reasoning tokens consumed the entire max_tokens budget, so 9 of 30 v1 runs returned an empty reply to the customer.",
+   "quote": "the reasoning ate the whole budget before a single word of the answer was written"
+  },
+  {
+   "handle": "jonathansolvesstuff",
+   "title": "My AI game master rolled 13 dice and told the player nothing. Sentry kept every roll.",
+   "url": "https://dev.to/jonathansolvesstuff/my-ai-game-master-rolled-13-dice-and-told-the-player-nothing-sentry-kept-every-roll-1g81",
+   "reported": "An empty model reply with no text or tool call is accepted as the agent's final answer, ending the run as a success.",
+   "quote": "The OpenAI Agents SDK takes a reply like that as the agent's final answer, so the run ended as a success"
+  }
+ ],
+ "model-swap": [
+  {
+   "handle": "zkasuran",
+   "title": "My chess agent won. Its model played 1 move in 125.",
+   "url": "https://dev.to/zkasuran/my-chess-agent-won-its-model-played-1-move-in-125-2c7b",
+   "reported": "Model calls hit the move deadline, so the built-in engine silently played the move and the game record credited the model.",
+   "quote": "Every other model call ran out of time while the model was still thinking, so the agent's built-in engine played the move instead."
+  }
+ ],
+ "hidden-retries": [
+  {
+   "handle": "willy0213",
+   "title": "My shipment agent called the carrier 47 times for 20 questions. Sentry showed me which 23 were duplicates",
+   "url": "https://dev.to/willy0213/my-shipment-agent-called-the-carrier-47-times-for-20-questions-sentry-showed-me-which-23-were-4fhh",
+   "reported": "The tool wrapper retried every failure three times, including client timeouts, and the model then re-called the same tool on the error, multiplying one question into nine carrier requests.",
+   "quote": "My tool wrapper retried every failure three times, client timeouts included, and a client timeout does not cancel the request on the carrier side."
+  },
+  {
+   "handle": "taitran2911",
+   "title": "Catching Silent ETIMEDOUT Retries and 4x Handoff Token Bloat with Sentry Agent Tracing",
+   "url": "https://dev.to/taitran2911/catching-silent-etimedout-retries-and-4x-handoff-token-bloat-with-sentry-agent-tracing-4cl4",
+   "reported": "The policy-store tool timed out on attempt 1, but the automatic retry succeeded so the run reported no error.",
+   "quote": "the retry (`attempt 2`, `32.41ms`) hid the upstream timeout completely while inflating `RiskAuditAgent` duration from `77.53ms` to `167.63ms` (+116%)"
+  }
+ ],
+ "raw-payload": [
+  {
+   "handle": "depapp",
+   "title": "I hired two 3B models as forum interns. Sentry was their performance review.",
+   "url": "https://dev.to/depapp/my-agent-ran-for-12-minutes-did-nothing-and-reported-zero-errors-sentry-told-on-it-36e",
+   "reported": "list_latest_topics returned raw forum JSON of 59.62 kB, so the 3B model's context was truncated and it summarized metadata instead of triaging.",
+   "quote": "`list_latest_topics` returned 59.62 kB."
+  },
+  {
+   "handle": "robinamirbahar",
+   "title": "Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop",
+   "url": "https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7",
+   "reported": "The log-fetch tool returned 420+ raw JSON log lines, so the agent re-sent a 34K-token dump on every later turn.",
+   "quote": "Because `fetch_service_logs` dumped **420+ raw JSON log lines** (mostly `DEBUG`/`INFO` healthchecks) into the conversation history, the agent re-sent that entire 34K-token log dump on **every single subsequent turn**"
+  },
+  {
+   "handle": "sealkeeper",
+   "title": "Catching 3 Silent AI Agent Failures on SEC Filings with Sentry Agent Tracing (-99.65% Tokens)",
+   "url": "https://dev.to/sealkeeper/catching-3-silent-ai-agent-failures-on-sec-filings-with-sentry-agent-tracing-9965-tokens-5a85",
+   "reported": "The tool passed raw SEC companyfacts JSON blobs straight into the model prompt, inflating input tokens 282.9× and cost 100×.",
+   "quote": "our `v1_before` tool returned raw SEC EDGAR `companyfacts` JSON blobs"
+  }
+ ],
+ "resent-context": [
+  {
+   "handle": "minglun_liu_a9d7119539d46",
+   "title": "My Agent Was Burning 32x the Tokens It Needed. Sentry Traces Showed Me Where.",
+   "url": "https://dev.to/minglun_liu_a9d7119539d46/my-agent-was-burning-32x-the-tokens-it-needed-sentry-traces-showed-me-where-1fdm",
+   "reported": "Every LLM call resends the entire conversation history, inflating input tokens 32x.",
+   "quote": "Every `gen_ai.chat` span carried more input tokens than the last, because v1 resent the entire conversation — system prompt, every tool result, every reasoning step — on every single call."
+  },
+  {
+   "handle": "ahyancreationsltd",
+   "title": "My agent answered correctly and still wasted 97% of its tokens — Sentry traces showed why",
+   "url": "https://dev.to/ahyancreationsltd/my-agent-answered-correctly-and-still-wasted-97-of-its-tokens-sentry-traces-showed-why-1913",
+   "reported": "Every model call resent the entire padded conversation history, so token usage ballooned across five calls for a two-tool task.",
+   "quote": "Every model call resent the entire padded history, so tokens ballooned across 5 model calls"
+  },
+  {
+   "handle": "automatpro32",
+   "title": "I traced the model call that doubled a bakery order",
+   "url": "https://dev.to/automatpro32/i-traced-the-model-call-that-doubled-a-bakery-order-47cc",
+   "reported": "The workflow read the same catalog record twice and passed both copies to a second model call, which estimated a doubled total.",
+   "quote": "The original workflow read the same catalog record twice. A second model call received both copies and estimated the amount."
+  }
+ ]
+}
