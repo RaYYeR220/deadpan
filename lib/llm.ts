@@ -8,14 +8,15 @@ export type Completion = {
 
 const ENDPOINT = process.env.LLM_BASE_URL ?? 'https://api.venice.ai/api/v1';
 
-export async function complete(opts: { model: string; messages: ChatMessage[]; tools?: ToolDef[]; maxTokens: number; effort?: 'low' | 'medium' }): Promise<Completion> {
+export async function complete(opts: { model: string; messages: ChatMessage[]; tools?: ToolDef[]; maxTokens: number; effort?: 'low' | 'medium'; timeoutMs?: number; force?: string }): Promise<Completion> {
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(`${ENDPOINT}/chat/completions`, {
       method: 'POST',
-      signal: AbortSignal.timeout(60000),
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 60000),
       headers: { authorization: `Bearer ${process.env.VENICE_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         model: opts.model, messages: opts.messages, tools: opts.tools, max_tokens: opts.maxTokens, temperature: 0,
+        ...(opts.force ? { tool_choice: { type: 'function', function: { name: opts.force } } } : {}),
         ...(opts.effort ? { reasoning_effort: opts.effort } : {}),
         venice_parameters: { include_venice_system_prompt: false },
       }),

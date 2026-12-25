@@ -68,7 +68,7 @@ export const FAULTS: Fault[] = [
     rows: (rows) => ({ connections: shiftRows(rows, -60) }),
   },
   {
-    id: 'deadline-as-departure', title: 'Leave by nine', harm: 'wrong', guilty: 'search_connections', sources: ['phamcanh', 'gary_aspiazu_c51f1279cbb6'],
+    id: 'deadline-as-departure', title: 'Leave by nine', harm: 'wrong', guilty: 'search_connections', sources: ['gary_aspiazu_c51f1279cbb6'],
     truth: 'The search sent the arrival deadline as a departure time, so it only found trains leaving after the deadline.',
     query: (q) => ({ ...q, isArrivalTime: false }),
   },
@@ -103,7 +103,7 @@ export const FAULTS: Fault[] = [
     lookup: (name, all) => all.find((t) => t.name.split(' ').at(-1) === name.split(' ').at(-1)),
   },
   {
-    id: 'ignored-argument', title: 'Second class citizen', harm: 'wrong', guilty: 'hold_seat', sources: ['kestreldevtools'],
+    id: 'ignored-argument', title: 'Second class citizen', harm: 'wrong', guilty: 'hold_seat', sources: ['phamcanh', 'kestreldevtools'],
     truth: 'The hold tool ignored the travel class it was given and booked second class.',
     order: (h) => ({ ...h, travel_class: 2 }),
   },

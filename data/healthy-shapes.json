@@ -1,0 +1,60 @@
+{
+ "standard": [
+  {
+   "inputTokens": 6209,
+   "chats": 5,
+   "tools": 6,
+   "wire": 6
+  },
+  {
+   "inputTokens": 6209,
+   "chats": 5,
+   "tools": 6,
+   "wire": 6
+  },
+  {
+   "inputTokens": 6173,
+   "chats": 5,
+   "tools": 6,
+   "wire": 6
+  },
+  {
+   "inputTokens": 6174,
+   "chats": 5,
+   "tools": 6,
+   "wire": 6
+  },
+  {
+   "inputTokens": 6154,
+   "chats": 5,
+   "tools": 6,
+   "wire": 7
+  },
+  {
+   "inputTokens": 6155,
+   "chats": 5,
+   "tools": 6,
+   "wire": 7
+  }
+ ],
+ "evidence": [
+  {
+   "inputTokens": 6209,
+   "chats": 5,
+   "tools": 6,
+   "wire": 7
+  },
+  {
+   "inputTokens": 6174,
+   "chats": 5,
+   "tools": 6,
+   "wire": 7
+  },
+  {
+   "inputTokens": 6155,
+   "chats": 5,
+   "tools": 6,
+   "wire": 7
+  }
+ ]
+}
