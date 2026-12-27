@@ -4,6 +4,8 @@ An AI agent books the wrong train and every span says `ok`. Deadpan measures how
 
 Rail Desk is a small agent that books Swiss trains. Deadpan plants one of 24 silent bugs in it, sends the trace to Sentry, then lets three observers look at the same trace: Sentry's own span statuses, a second agent called the detective, and you.
 
+**Play it: [deadpan-trace.vercel.app](https://deadpan-trace.vercel.app)** · [Check it in five minutes](JUDGES.md) · [Every claim and its evidence](CLAIMS.md)
+
 The bugs are not invented. Each one rebuilds a mechanism that other people reported in their own [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02) posts. `data/sources.json` links and quotes all of them.
 
 ## Results

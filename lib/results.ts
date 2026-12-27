@@ -23,7 +23,10 @@ export const bugs: Bug[] = FAULTS.map((f) => ({
   runs: Object.fromEntries((['standard', 'evidence'] as const).map((m) => [m, of(m, f.id).map((r) => ({ red: r.red.length > 0, odd: r.odd.length > 0, named: r.detective.v2.named }))])) as Bug['runs'],
 }));
 
-const median = (list: number[]) => [...list].sort((a, b) => a - b)[list.length >> 1];
+const median = (list: number[]) => {
+  const s = [...list].sort((a, b) => a - b), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
 const effort = (mode: Mode) => {
   const d = runs.filter((r) => r.mode === mode).map((r) => r.detective.v2);
   return { seconds: median(d.map((x) => x.ms)) / 1000, tokens: median(d.map((x) => x.outputTokens)), cutOff: d.filter((x) => x.pressed).length, of: d.length };
