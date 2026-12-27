@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Bug, totals } from '../lib/results.ts';
 
 type Mode = 'standard' | 'evidence';
-const n = (v: number) => v.toLocaleString('en-US');
+const n = (v: number) => Math.round(v).toLocaleString('en-US');
 
 /** 24 columns, one per bug. Three marks in a column, one per trip. */
 function Field({ bugs, mode, key3, tone }: { bugs: Bug[]; mode: Mode; key3: 'red' | 'odd' | 'named'; tone?: string }) {
